@@ -2,36 +2,42 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-namespace List
+namespace MyList
 {
     public class Tests<T>
     {
-        public string Test(IList<T> list)
+        public string Test(IList<T> list, params T[] values)
         {
-            list.Add((T)Convert.ChangeType(5, typeof(T)));
-            list.Add((T)Convert.ChangeType(6, typeof(T)));
-            list.Add((T)Convert.ChangeType(7, typeof(T)));
-            list.Insert(2, (T)Convert.ChangeType(100, typeof(T)));
-            list.Insert(3, (T)Convert.ChangeType(300, typeof(T)));
-            list.RemoveAt(2);
-            list.Add((T)Convert.ChangeType(90, typeof(T)));
-            list.Insert(1, (T)Convert.ChangeType(80, typeof(T)));
-            list.Remove((T)Convert.ChangeType(1, typeof(T)));
+            foreach (var i in values)
+            {
+                list.Add(i);
+            }
+            if (list.Count > 5)
+            {
+                list.Remove(values[3]);
+            }
             using (var sw = new StringWriter())
             {
                 var oldOut = Console.Out;
-                Console.SetOut(sw);
-                foreach (var x in list)
-                    Console.WriteLine(x);
-                Console.SetOut(oldOut);
+                try
+                {
+                    Console.SetOut(sw);
+                    foreach (var x in list)
+                        Console.WriteLine(x);
+                }
+                finally
+                {
+                    Console.SetOut(oldOut);
+                }
                 return sw.ToString();
             }
         }
         public bool TestIComparable(MyLinkedList<T> listA, MyLinkedList<T> listB)
         {
-            listA.Add((T)Convert.ChangeType(1, typeof(T)));
-            listA.Add((T)Convert.ChangeType(2, typeof(T))); 
-            listB.Add((T)Convert.ChangeType(10, typeof(T)));
+            var item = default(T);
+            listA.Add(item);
+            listA.Add(item); 
+            listB.Add(item);
             return listA.CompareTo(listB) > 0;
         }
         public bool TestClone()

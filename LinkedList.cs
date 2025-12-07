@@ -2,7 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-namespace List
+namespace MyList
 {
     public class MyLinkedList<T> : IList<T>, IComparable<MyLinkedList<T>>, ICloneable
     {
@@ -19,7 +19,7 @@ namespace List
         {
             get
             {
-                if (index < 0 || index > count) throw new ArgumentOutOfRangeException(nameof(index));
+                if (index < 0 || index >= count) throw new ArgumentOutOfRangeException(nameof(index));
                 int c = 0;
                 Node i = head;
                 while (i != null)
@@ -32,16 +32,19 @@ namespace List
             }
             set
             {
-                if (index < 0 || index > count) throw new ArgumentOutOfRangeException(nameof(index));
+                if (index < 0 || index >= count) throw new ArgumentOutOfRangeException(nameof(index));
                 int c = 0;
                 Node i = head;
                 while (i != null)
                 {
-                    if (c == index) i.Value = value;
+                    if (c == index)
+                    {
+                        i.Value = value;
+                        return;
+                    }
                     i = i.Next;
                     c += 1;
                 }
-                throw new ArgumentOutOfRangeException(nameof(index));
             }
         }
         public int Count => count;
@@ -75,6 +78,9 @@ namespace List
         }
         public void CopyTo(T[] array, int arrayIndex)
         {
+            if (array == null) throw new ArgumentNullException(nameof(array));
+            if (arrayIndex < 0) throw new ArgumentOutOfRangeException(nameof(arrayIndex));
+            if (array.Length < Count + arrayIndex) throw new ArgumentException(nameof(array)); ;
             var i = head;
             while (i != null)
             {
@@ -107,7 +113,7 @@ namespace List
         }
         public void Insert(int index, T item)
         {
-            if (index < 0 || index > count) throw new ArgumentOutOfRangeException(nameof(index));
+            if (index < 0 || index >= count) throw new ArgumentOutOfRangeException(nameof(index));
             var node = new Node(item);
             if (index == 0)
             {
@@ -143,7 +149,6 @@ namespace List
                 count--;
                 return true;
             }
-            count--;
             return false;
         }
         public void RemoveAt(int index)
@@ -192,6 +197,7 @@ namespace List
         }
         public void Sort(IComparer<T> comparer)
         {
+            if (comparer == null) throw new  ArgumentNullException(nameof(comparer));
             if (count <= 1) return;
             Node? sorted = null;
             var i = head;

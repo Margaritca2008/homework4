@@ -2,7 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-namespace List
+namespace MyList
 {
     class Program
     {
@@ -10,10 +10,10 @@ namespace List
         {
             Console.WriteLine("Meow");
             var myList = new MyLinkedList<int>();
-            var List = new List<int>();
+            var originalList = new List<int>();
             var tests = new Tests<int>();
-            var out1 = tests.Test(myList);
-            var out2 = tests.Test(List);
+            var out1 = tests.Test(myList, 5, 6, 7, 100, 300);
+            var out2 = tests.Test(originalList, 5, 6, 7, 100, 300);
             Console.WriteLine((out1 == out2) ? "OK" : "NO");
             var a = new MyLinkedList<int>();
             var b = new MyLinkedList<int>();
